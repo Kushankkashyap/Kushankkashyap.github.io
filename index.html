@@ -1,432 +1,62 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Kushank Kashyap — Data Analyst portfolio featuring SQL, Power BI, Excel, Python, healthcare RCM analytics and e-commerce projects.">
-<meta name="theme-color" content="#0B1620">
-<title>Kushank Kashyap — Data Analyst</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,380;9..144,500;9..144,600;9..144,680&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#090d18">
+<meta name="description" content="Kushank Kashyap — Data Analyst portfolio featuring SQL, Power BI, Excel, Python, Pandas, NumPy, healthcare RCM and e-commerce analytics.">
+<title>Kushank Kashyap | Data Analyst Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:#FAF7F0;
-    --panel:#FFFFFF;
-    --ink:#181C1F;
-    --ink-soft:#5A6066;
-    --line:#E5DFD0;
-    --navy:#132234;
-    --navy-deep:#0B1620;
-    --gold:#BE8A3D;
-    --gold-soft:#E9D6AD;
-    --on-navy:#EDEBE3;
-    --on-navy-soft:#93A0AE;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;background:var(--paper);color:var(--ink);
-    font-family:'IBM Plex Sans',sans-serif;line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{font-family:'Fraunces',serif;margin:0;letter-spacing:-0.01em;}
-  .mono{font-family:'IBM Plex Mono',monospace;}
-  a{color:inherit;}
-  .wrap{max-width:960px;margin:0 auto;padding:0 32px;}
-  ::selection{background:var(--gold-soft);}
-
-  nav{position:sticky;top:0;z-index:20;background:rgba(250,247,240,0.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;}
-  nav .name{font-family:'Fraunces',serif;font-weight:600;font-size:1.02rem;}
-  nav .links{display:flex;gap:26px;}
-  nav .links a{color:var(--ink-soft);text-decoration:none;font-size:0.9rem;transition:color .15s;}
-  nav .links a:hover{color:var(--gold);}
-  @media (max-width:600px){nav .links{gap:16px;}nav .links a{font-size:0.82rem;}}
-
-  header.hero{padding:88px 0 0;overflow:hidden;}
-  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:40px;align-items:end;}
-  .hero-grid h1{font-size:3.1rem;font-weight:600;line-height:1.08;}
-  .hero-grid h1 em{font-style:normal;color:var(--gold);}
-  .hero-sub{color:var(--ink-soft);font-size:1.08rem;margin-top:22px;max-width:52ch;}
-  .hero-sub strong{color:var(--ink);font-weight:600;}
-  .hero-loc{margin-top:26px;font-size:0.85rem;color:var(--ink-soft);}
-  .hero-loc .dot{color:var(--gold);margin:0 8px;}
-
-  .chart-box{position:relative;padding:24px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,0.7);box-shadow:0 18px 50px rgba(19,34,52,0.06);}
-  .workflow-kicker{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;letter-spacing:.08em;color:var(--gold);margin-bottom:16px;}
-  .workflow-step{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);}
-  .workflow-step span{font-family:'IBM Plex Mono',monospace;font-size:.75rem;color:var(--gold);}
-  .workflow-step strong{font-size:.94rem;font-weight:500;}
-  .workflow-note{font-size:.82rem;color:var(--ink-soft);margin-top:16px;}
-  @media (max-width:720px){
-    .hero-grid{grid-template-columns:1fr;}
-    .hero-grid h1{font-size:2.2rem;}
-  }
-
-  .impact{background:var(--navy);color:var(--on-navy);margin-top:64px;}
-  .impact .wrap{display:grid;grid-template-columns:repeat(4,1fr);padding:44px 32px;gap:24px;}
-  .impact .stat .num{font-family:'Fraunces',serif;font-weight:600;font-size:2.3rem;color:var(--gold-soft);}
-  .impact .stat .label{font-size:0.82rem;color:var(--on-navy-soft);margin-top:6px;line-height:1.4;}
-  @media (max-width:700px){.impact .wrap{grid-template-columns:repeat(2,1fr);}}
-
-  section{padding:72px 0;}
-  .eyebrow{font-size:0.78rem;color:var(--gold);font-weight:600;margin-bottom:12px;}
-  .sec-head h2{font-size:1.7rem;font-weight:600;}
-  .sec-head p{color:var(--ink-soft);max-width:56ch;margin-top:12px;}
-
-  .job{margin-top:38px;padding-top:32px;border-top:1px solid var(--line);}
-  .job:first-of-type{border-top:none;padding-top:0;}
-  .job-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline;}
-  .job-head h3{font-size:1.22rem;font-weight:600;}
-  .job-head .period{font-family:'IBM Plex Mono',monospace;font-size:0.8rem;color:var(--ink-soft);white-space:nowrap;}
-  .job .company{color:var(--gold);font-size:0.95rem;margin-top:3px;font-weight:500;}
-  .job ul{margin:16px 0 0;padding-left:0;list-style:none;}
-  .job li{position:relative;padding-left:20px;margin-bottom:10px;color:var(--ink);}
-  .job li::before{content:'';position:absolute;left:0;top:0.6em;width:6px;height:6px;background:var(--gold);border-radius:50%;}
-
-  .projects-band{background:var(--navy-deep);color:var(--on-navy);}
-  .projects-band .eyebrow{color:var(--gold-soft);}
-  .projects-band .sec-head p{color:var(--on-navy-soft);}
-  .proj-grid{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.08);}
-  .proj{background:var(--navy);padding:28px 24px;transition:background .18s;}
-  .proj:hover{background:#182B40;}
-  .proj h3{font-size:1.05rem;font-weight:600;color:var(--on-navy);}
-  .proj .stack{font-family:'IBM Plex Mono',monospace;font-size:0.74rem;color:var(--gold-soft);margin-top:8px;}
-  .proj p{color:var(--on-navy-soft);font-size:0.9rem;margin-top:12px;}
-  .proj a{font-size:0.84rem;display:inline-block;margin-top:14px;color:var(--gold-soft);text-decoration:none;border-bottom:1px solid rgba(233,214,173,0.4);}
-  @media (max-width:760px){.proj-grid{grid-template-columns:1fr;}}
-
-  .skill-cols{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;margin-top:38px;}
-  .skill-group h4{font-family:'IBM Plex Mono',monospace;font-size:0.76rem;color:var(--gold);font-weight:600;margin:0 0 12px;}
-  .skill-group ul{list-style:none;padding:0;margin:0;}
-  .skill-group li{padding:8px 0;border-bottom:1px solid var(--line);font-size:0.93rem;color:var(--ink);}
-  .skill-group li:last-child{border-bottom:none;}
-  @media (max-width:640px){.skill-cols{grid-template-columns:1fr;}}
-
-  footer{background:var(--navy-deep);color:var(--on-navy);padding:60px 0 44px;}
-  footer .edu{border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:36px;margin-bottom:36px;}
-  footer .edu h3{font-size:1.05rem;color:var(--on-navy);font-weight:600;}
-  footer .edu .school{color:var(--gold-soft);margin-top:4px;font-size:0.92rem;}
-  footer .edu .certs{color:var(--on-navy-soft);font-size:0.85rem;margin-top:14px;max-width:60ch;}
-  footer .contact-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;align-items:center;}
-  footer .contact-links a{margin-right:20px;font-size:0.92rem;text-decoration:none;color:var(--on-navy);border-bottom:1px solid rgba(237,235,227,0.3);}
-  footer .copy{color:var(--on-navy-soft);font-size:0.78rem;}
-
-  /* Portfolio polish */
-  :root{--accent:#C18B43;--shadow:0 18px 55px rgba(11,22,32,.09);}
-  .scroll-progress{height:3px;position:fixed;top:0;left:0;right:0;z-index:50;background:transparent}
-  .scroll-progress span{display:block;height:100%;width:0;background:var(--gold);transition:width .08s linear}
-  nav{top:3px}
-  nav .links a{position:relative}
-  nav .links a:after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:var(--gold);transition:right .2s}
-  nav .links a:hover:after{right:0}
-  .menu-toggle{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-size:1rem;color:var(--ink)}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-  .btn{display:inline-flex;align-items:center;gap:12px;padding:12px 18px;border-radius:999px;text-decoration:none;font-size:.9rem;font-weight:600;transition:transform .2s,box-shadow .2s,background .2s}
-  .btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-  .btn-primary{background:var(--navy);color:var(--on-navy)}
-  .btn-primary span{color:var(--gold-soft)}
-  .btn-secondary{border:1px solid var(--line);background:rgba(255,255,255,.55)}
-  .hero-note{font-size:.8rem;color:var(--ink-soft);margin-top:15px}
-  .workflow-card{transition:transform .25s,box-shadow .25s}
-  .workflow-card:hover{transform:translateY(-4px);box-shadow:0 24px 65px rgba(19,34,52,.11)}
-  .workflow-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:18px}
-  .workflow-tags span{font: .68rem 'IBM Plex Mono',monospace;padding:6px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft)}
-  .impact .stat{padding:8px 0}
-  .impact .stat .num{letter-spacing:-.04em}
-  .about-section{background:#fff}
-  .about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:center}
-  .about-grid h2{font-size:2rem;line-height:1.15}
-  .about-grid p{color:var(--ink-soft);font-size:1.02rem;margin:0;max-width:65ch}
-  .project-feature{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:32px;padding:18px 20px;border:1px solid rgba(233,214,173,.24);border-radius:12px;background:rgba(255,255,255,.045)}
-  .feature-label{font: .67rem 'IBM Plex Mono',monospace;color:var(--gold-soft);letter-spacing:.08em}
-  .feature-copy{color:var(--on-navy-soft);font-size:.88rem;flex:1;min-width:220px}
-  .project-feature a{color:var(--gold-soft);font-size:.85rem;text-decoration:none;border-bottom:1px solid rgba(233,214,173,.4);padding-bottom:2px}
-  .proj-grid{margin-top:18px}
-  .proj{position:relative;min-height:250px;display:flex;flex-direction:column}
-  .proj:before{content:"";height:2px;background:var(--gold);position:absolute;left:0;right:100%;top:0;transition:right .25s}
-  .proj:hover:before{right:0}
-  .proj a{margin-top:auto;padding-top:16px;width:max-content}
-  .approach-section{background:#F2EEE5}
-  .approach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
-  .approach-grid article{background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:13px;padding:22px 18px;transition:transform .2s,box-shadow .2s}
-  .approach-grid article:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-  .approach-grid article>span{font: .72rem 'IBM Plex Mono',monospace;color:var(--gold)}
-  .approach-grid h3{font-size:1.12rem;margin-top:16px}
-  .approach-grid p{font-size:.86rem;color:var(--ink-soft);margin:9px 0 0}
-  .skill-group{padding:22px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.65)}
-  .skill-group li{line-height:1.5}
-  .contact-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px;border:1px solid rgba(233,214,173,.18);border-radius:16px;background:rgba(255,255,255,.04);margin-bottom:36px}
-  .contact-cta h2{font-size:1.65rem;color:var(--on-navy)}
-  .contact-cta p{color:var(--on-navy-soft);font-size:.9rem;margin:8px 0 0}
-  .btn-light{background:var(--gold-soft);color:var(--navy-deep);white-space:nowrap}
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
-  .reveal.visible{opacity:1;transform:translateY(0)}
-  a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-  @media(max-width:760px){
-    .about-grid{grid-template-columns:1fr;gap:18px}
-    .approach-grid{grid-template-columns:repeat(2,1fr)}
-    .contact-cta{align-items:flex-start;flex-direction:column}
-  }
-  @media(max-width:600px){
-    .wrap{padding:0 21px}
-    nav .wrap{height:60px}
-    .menu-toggle{display:block}
-    nav .links{display:none;position:absolute;top:60px;left:0;right:0;padding:16px 22px 20px;background:rgba(250,247,240,.98);border-bottom:1px solid var(--line);flex-direction:column;gap:14px}
-    nav .links.open{display:flex}
-    nav .links a{font-size:.95rem}
-    header.hero{padding-top:58px}
-    .hero-grid{gap:28px}
-    .hero-grid h1{font-size:2.45rem}
-    .impact{margin-top:44px}
-    .impact .wrap{padding:30px 21px;gap:18px}
-    .impact .stat .num{font-size:1.9rem}
-    section{padding:56px 0}
-    .approach-grid{gap:10px}
-    .approach-grid article{padding:17px 14px}
-    .project-feature{align-items:flex-start;flex-direction:column;gap:9px}
-    .contact-cta{padding:23px}
-  }
-  @media(prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *,*:before,*:after{transition:none!important;animation:none!important}
-    .reveal{opacity:1;transform:none}
-  }
-
-</style>
-</head>
-<body>
-
-<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
-<nav>
-  <div class="wrap">
-    <div class="name">Kushank Kashyap</div>
-    <div class="links">
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <h1>Data that leads to a <em>decision</em>, not just a chart.</h1>
-      <p class="hero-sub"><strong>Data Analyst</strong> with 4+ years of professional experience across business development and US Healthcare RCM analytics. I use SQL, Power BI, DAX and Excel to turn complex data into clear, decision-support reporting.</p>
-      <div class="hero-loc">India<span class="dot">·</span>SQL Server<span class="dot">·</span>Power BI & Healthcare RCM</div>
-      <div class="hero-actions"><a class="btn btn-primary" href="#projects">Explore my work <span>↘</span></a><a class="btn btn-secondary" href="mailto:kushkashyap87@gmail.com">Let’s connect</a></div>
-      <p class="hero-note">Open to Data Analyst · BI Analyst · Business Analyst opportunities</p>
-    </div>
-    <div class="chart-box workflow-card">
-      <div class="workflow-kicker">ANALYTICS WORKFLOW</div>
-      <div class="workflow-step"><span>01</span><strong>Business question</strong></div>
-      <div class="workflow-step"><span>02</span><strong>SQL & data validation</strong></div>
-      <div class="workflow-step"><span>03</span><strong>Metrics & data model</strong></div>
-      <div class="workflow-step"><span>04</span><strong>Power BI & insight</strong></div>
-      <div class="workflow-note">A transparent path from raw data to a decision.</div>
-      <div class="workflow-tags"><span>SQL</span><span>Excel</span><span>Power BI</span><span>Python</span></div>
-    </div>
-  </div>
-</header>
-
-<div class="impact">
-  <div class="wrap">
-    <div class="stat"><div class="num">SQL</div><div class="label">Querying, validation and analytical views</div></div>
-    <div class="stat"><div class="num">BI</div><div class="label">Power BI dashboards and DAX measures</div></div>
-    <div class="stat"><div class="num">RCM</div><div class="label">Claims, denials and AR aging analytics</div></div>
-    <div class="stat"><div class="num">30%</div><div class="label">Less manual reporting effort through workflow improvements</div></div>
-  </div>
-</div>
-
-<section id="about" class="about-section">
-  <div class="wrap about-grid">
-    <div><div class="eyebrow">A little about me</div><h2>Curious about the story behind the numbers.</h2></div>
-    <p>I enjoy turning messy, fragmented data into something teams can trust and act on. My experience combines US Healthcare RCM reporting, business analysis, stakeholder coordination and independent analytics projects. I focus on understanding the business question first, validating the data, and then communicating the result clearly.</p>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Experience</div>
-      <h2>Where the work happened</h2>
-    </div>
-
-    <div class="job">
-      <div class="job-head">
-        <h3>Business Analyst — Data & Reporting</h3>
-        <span class="period">Jul 2022 – Dec 2024</span>
-      </div>
-      <div class="company">Pacifence Solutions Pvt Ltd · US Healthcare RCM</div>
-      <ul>
-        <li>Analyzed 50K+ healthcare claims using SQL (CTEs, Window Functions and Joins) to identify denial trends and revenue leakage, contributing to a 25% improvement in billing accuracy.</li>
-        <li>Built 5-page interactive Power BI dashboards with 20+ DAX measures to track claims performance, AR aging, denial rates and team productivity for leadership reporting.</li>
-        <li>Translated business requirements into star schema data models, KPI frameworks and dashboard specifications through stakeholder collaboration.</li>
-        <li>Designed star schema data models in Power BI to support scalable and accurate reporting across business units.</li>
-        <li>Automated recurring reports and validation checks using SQL, Power Query and Excel, reducing manual reporting effort by 30% and saving 4+ hours weekly.</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <div class="job-head">
-        <h3>Business Development Executive</h3>
-        <span class="period">Jan 2021 – Jun 2022</span>
-      </div>
-      <div class="company">Branding Rise · Ghaziabad, India</div>
-      <ul>
-        <li>Analyzed sales pipeline and lead conversion data in Excel to identify performance gaps and opportunities.</li>
-        <li>Built weekly MIS reports and performance trackers to support sales team decisions.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section id="projects" class="projects-band">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Projects</div>
-      <h2>Independent builds</h2>
-      <p>Hands-on case studies built outside employment, showing how I approach data preparation, analysis, modelling and business storytelling.</p>
-    </div>
-
-    <div class="project-feature"><span class="feature-label">FEATURED CASE STUDY</span><span class="feature-copy">From raw transactions to business decisions — explore the e-commerce profitability workflow.</span><a href="https://github.com/Kushankkashyap/ProfitTrace" target="_blank" rel="noopener">Explore ProfitTrace ↗</a></div>
-    <div class="proj-grid">
-      <div class="proj">
-        <h3>ProfitTrace — E-Commerce Profitability</h3>
-        <div class="stack">SQL Server · Power BI · DAX</div>
-        <p>An end-to-end e-commerce case study using source CSVs, SQL staging, data-quality checks and dimensional modelling. The four-page dashboard explores net revenue, gross profit, product performance and returns.</p>
-        <a href="https://github.com/Kushankkashyap/ProfitTrace" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-      <div class="proj">
-        <h3>Healthcare Claims Analytics Dashboard</h3>
-        <div class="stack">Power BI · DAX · SQL</div>
-        <p>A five-page synthetic RCM analytics dashboard covering claim status, denial management, AR aging, claim trends and team performance.</p>
-        <a href="https://github.com/Kushankkashyap/RCM-PowerBI-Dashboard" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-      <div class="proj">
-        <h3>HR People Analytics Dashboard</h3>
-        <div class="stack">SQL Server · Power BI · DAX</div>
-        <p>An end-to-end analytics case study on a 2,000-employee synthetic dataset, covering attrition, compensation, performance and engagement.</p>
-        <a href="https://github.com/Kushankkashyap/HR-People-Analytics-Dashboard" target="_blank" rel="noopener">View on GitHub →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="approach" class="approach-section">
-  <div class="wrap">
-    <div class="sec-head"><div class="eyebrow">How I work</div><h2>From raw data to a useful decision.</h2><p>A repeatable approach that keeps analysis grounded, traceable and relevant to the business.</p></div>
-    <div class="approach-grid">
-      <article><span>01</span><h3>Understand</h3><p>Clarify the business question, stakeholder needs and success metrics.</p></article>
-      <article><span>02</span><h3>Prepare</h3><p>Extract, clean, transform and validate data using SQL, Excel and Power Query.</p></article>
-      <article><span>03</span><h3>Analyse</h3><p>Explore trends, investigate exceptions and define meaningful KPIs.</p></article>
-      <article><span>04</span><h3>Communicate</h3><p>Build clear dashboards and explain what the findings mean for the business.</p></article>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">Skills</div>
-      <h2>Toolkit</h2>
-    </div>
-    <div class="skill-cols">
-      <div class="skill-group">
-        <h4>DATA & QUERYING</h4>
-        <ul>
-          <li>SQL — joins, CTEs, window functions, query optimization</li>
-          <li>MS SQL Server</li>
-        </ul>
-        <div style="height:24px;"></div>
-        <h4>BUSINESS INTELLIGENCE</h4>
-        <ul>
-          <li>Power BI — DAX, data modeling, dashboards</li>
-          <li>Power Query</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h4>DATA PROCESSING & EXCEL</h4>
-        <ul>
-          <li>Advanced Excel — Pivot Tables, VLOOKUP, charts</li>
-          <li>Python — Pandas, NumPy (learning and project practice)</li>
-          <li>Data validation and report automation</li>
-        </ul>
-        <div style="height:24px;"></div>
-        <h4>BUSINESS ANALYSIS & DOMAIN</h4>
-        <ul>
-          <li>Requirement gathering, KPI development, trend analysis</li>
-          <li>Stakeholder reporting and root cause analysis</li>
-          <li>US Healthcare RCM — claims, AR aging, denials</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer id="contact">
-  <div class="wrap">
-    <div class="edu">
-      <div class="eyebrow">Education</div>
-      <h3>B.Com (Finance)</h3>
-      <div class="school">University of Delhi · 2015–2019</div>
-      <div class="certs">Microsoft Business Analyst Specialization (Coursera) · SaaS Metrics Fundamentals for Managers, Founders & Investors (2026)</div>
-    </div>
-    <div class="contact-cta"><div><div class="eyebrow">Have a role in mind?</div><h2>Let’s turn data into something useful.</h2><p>I’m open to conversations about analytics, BI and business analysis opportunities.</p></div><a class="btn btn-light" href="mailto:kushkashyap87@gmail.com">Email me ↗</a></div>
-    <div class="contact-row">
-      <div class="contact-links">
-        <a href="mailto:kushkashyap87@gmail.com">Email</a>
-        <a href="https://linkedin.com/in/kushankkashyap" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/Kushankkashyap" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <div class="copy">© 2026 Kushank Kashyap</div>
-    </div>
-  </div>
-</footer>
-
-
+:root{--bg:#090d18;--panel:#111b2b;--panel2:#162338;--line:rgba(185,204,230,.14);--text:#f4f7fc;--muted:#9eacc0;--cyan:#65e6d2;--blue:#83aaff;--violet:#b49aff;--lime:#c7f36b;--max:1160px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}::selection{background:var(--cyan);color:#07111a}.mono,.eyebrow,.tag{font-family:'DM Mono',monospace}
+.progress{height:2px;position:fixed;top:0;left:0;right:0;z-index:100}.progress span{height:100%;display:block;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--violet))}
+nav{position:sticky;top:2px;z-index:50;background:rgba(9,13,24,.84);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}.nav-inner{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:11px;align-items:center;text-decoration:none;font:800 .95rem Manrope;letter-spacing:-.03em}.brand-mark{width:35px;height:35px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#07111a}.navlinks{display:flex;align-items:center;gap:27px}.navlinks a{text-decoration:none;color:var(--muted);font-size:.88rem}.navlinks a:hover{color:var(--cyan)}.navlinks .nav-cta{border:1px solid rgba(101,230,210,.4);padding:8px 14px;border-radius:999px;color:var(--cyan)}.menu{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:7px 11px}
+.hero{padding:92px 0 75px;position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:650px;height:650px;right:-190px;top:-300px;background:radial-gradient(circle,rgba(92,125,255,.17),transparent 68%)}.hero-grid{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center}.availability{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);padding:7px 12px;border-radius:999px;color:var(--muted);font-size:.78rem}.pulse{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 5px rgba(199,243,107,.1)}h1,h2,h3,p{margin-top:0}h1{font:800 clamp(2.9rem,6vw,5.4rem)/1.04 Manrope;letter-spacing:-.075em;margin:25px 0 22px}h1 span{background:linear-gradient(100deg,var(--cyan),var(--blue) 58%,var(--violet));background-clip:text;-webkit-background-clip:text;color:transparent}.intro{font-size:1.1rem;color:var(--muted);max-width:630px}.intro strong{color:var(--text)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:29px}.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700;font-size:.9rem;transition:.2s}.btn:hover{transform:translateY(-3px)}.btn-main{background:var(--cyan);color:#07111a}.btn-ghost{border:1px solid var(--line)}.meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:var(--muted);font-size:.8rem}.meta span:before{content:'↗';color:var(--cyan);margin-right:7px}
+.dash{border:1px solid rgba(131,170,255,.25);border-radius:22px;background:linear-gradient(145deg,#152238,#0d1524);padding:23px;box-shadow:0 28px 90px #0006;transform:rotate(1deg)}.dash-top{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:16px}.dash-title{font: .72rem 'DM Mono';color:var(--muted)}.dash-pill{font: .64rem 'DM Mono';color:var(--lime);border:1px solid #c7f36b44;border-radius:6px;padding:5px 8px}.dash-kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}.kpi{padding:14px;border:1px solid var(--line);background:#ffffff08;border-radius:12px}.kpi small{font: .62rem 'DM Mono';color:var(--muted)}.kpi b{display:block;font:700 1.6rem Manrope;margin-top:5px}.kpi em{font-style:normal;color:var(--cyan);font-size:.7rem}.bars{height:130px;display:flex;align-items:end;gap:9px;padding:12px 9px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#ffffff0d 32px)}.bars i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(var(--cyan),#65e6d222);animation:rise .9s ease both}.bars i:nth-child(even){background:linear-gradient(var(--blue),#83aaff22)}@keyframes rise{from{transform:scaleY(.1);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}.dash-caption{display:flex;justify-content:space-between;font: .62rem 'DM Mono';color:var(--muted);margin-top:9px}.dash p{font-size:.76rem;color:var(--muted);margin:17px 0 0}.dash p b{color:var(--text)}
+.section{padding:86px 0;border-top:1px solid var(--line)}.head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:32px}.eyebrow{font-size:.69rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:12px}.head h2,.about-title{font:700 clamp(2rem,4vw,3rem)/1.12 Manrope;letter-spacing:-.06em;margin:0}.lead{max-width:450px;color:var(--muted);font-size:.93rem;margin:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.metric{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:21px}.metric b{display:block;font:800 2rem Manrope;letter-spacing:-.06em}.metric span{font-size:.78rem;color:var(--muted)}.note{font-size:.74rem;color:var(--muted);margin:13px 0 0}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px}.about-copy{color:var(--muted);font-size:1.05rem}.about-copy strong{color:var(--text)}.principles{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:23px}.principle{padding:14px;border:1px solid var(--line);border-radius:11px;background:#ffffff05}.principle b{display:block;font-size:.88rem}.principle span{font-size:.75rem;color:var(--muted)}
+.timeline{display:grid;gap:16px}.role{display:grid;grid-template-columns:210px 1fr;gap:30px;padding:25px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(120deg,var(--panel),#10182788)}.role-date{font: .7rem 'DM Mono';color:var(--cyan)}.role-company{color:var(--muted);font-size:.82rem;margin-top:7px}.role h3{font:700 1.13rem Manrope;margin:0 0 12px}.role ul{margin:0;padding-left:18px;color:var(--muted);font-size:.88rem}.role li{margin:7px 0}.role li::marker{color:var(--cyan)}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 21px;border:1px solid #65e6d244;border-radius:14px;background:linear-gradient(100deg,#65e6d210,#83aaff0b)}.feature b{font:600 .9rem Manrope}.feature span{font-size:.78rem;color:var(--muted)}.project{display:flex;flex-direction:column;min-height:310px;padding:22px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(155deg,var(--panel2),var(--panel));transition:.22s}.project:hover{transform:translateY(-5px);border-color:#65e6d277}.project small{font: .65rem 'DM Mono';color:var(--cyan);letter-spacing:.1em}.project h3{font:700 1.12rem Manrope;margin:16px 0 8px}.stack{font: .66rem 'DM Mono';color:var(--blue);line-height:1.8}.project p{color:var(--muted);font-size:.85rem;margin:14px 0 20px}.project a{margin-top:auto;color:var(--cyan);text-decoration:none;font-weight:700;font-size:.83rem}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.skill{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:21px}.skill h3{font:700 .95rem Manrope;margin:0 0 14px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{font-size:.73rem;color:#dce8f8;background:#83aaff12;border:1px solid #83aaff2c;border-radius:7px;padding:5px 8px}.chip.core{color:var(--cyan);border-color:#65e6d244;background:#65e6d20d}.skill p{font-size:.76rem;color:var(--muted);margin:13px 0 0}.skill-note{font-size:.76rem;color:var(--muted);margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{padding:18px 15px;background:var(--panel);border-top:2px solid var(--cyan);border-radius:0 0 11px 11px}.step small{font: .7rem 'DM Mono';color:var(--cyan)}.step h3{font:700 1rem Manrope;margin:12px 0 6px}.step p{font-size:.78rem;color:var(--muted);margin:0}
+.education{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:22px}.education h3{font:700 1rem Manrope;margin:0}.education p{font-size:.82rem;color:var(--muted);margin:5px 0 0}
+.contact{padding:70px 0 85px}.contact-box{padding:clamp(25px,5vw,52px);border:1px solid #65e6d244;border-radius:20px;background:radial-gradient(circle at 100% 0,#83aaff20,transparent 40%),linear-gradient(135deg,#142238,#0d1524)}.contact-box h2{font:800 clamp(2rem,4vw,3.4rem)/1.08 Manrope;letter-spacing:-.06em;max-width:700px;margin:0 0 14px}.contact-box p{color:var(--muted);max-width:550px}.contact-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}.contact-links a{padding:10px 14px;border:1px solid var(--line);border-radius:9px;text-decoration:none;font-size:.83rem}.contact-links a:hover{border-color:var(--cyan);color:var(--cyan)}footer{border-top:1px solid var(--line);padding:22px 0 32px;color:var(--muted);font-size:.75rem}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}.reveal.visible{opacity:1;transform:none}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:40px}.dash{max-width:620px;transform:none}.about{grid-template-columns:1fr;gap:17px}.projects{grid-template-columns:1fr 1fr}.feature{grid-column:1/-1}.skills{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.wrap{width:calc(100% - 34px)}.nav-inner{height:64px}.menu{display:block}.navlinks{display:none;position:absolute;top:64px;left:0;right:0;padding:17px 22px 22px;background:#0d1524;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:14px}.navlinks.open{display:flex}.hero{padding:62px 0 52px}h1{font-size:clamp(2.7rem,13vw,4.2rem)}.section{padding:62px 0}.head{display:block}.lead{margin-top:12px}.metrics{gap:8px}.metric{padding:15px}.metric b{font-size:1.65rem}.role{grid-template-columns:1fr;gap:9px;padding:19px}.projects,.skills,.steps{grid-template-columns:1fr}.project{min-height:0}.feature{align-items:flex-start;flex-direction:column}.principles{grid-template-columns:1fr 1fr}.contact{padding:50px 0}.contact-box{padding:24px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<div class="progress"><span id="progressBar"></span></div>
+<nav><div class="wrap nav-inner"><a class="brand" href="#top"><span class="brand-mark">K</span>KUSHANK KASHYAP</a><button class="menu" id="menu" aria-label="Toggle navigation" aria-expanded="false">☰</button><div class="navlinks" id="navlinks"><a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a class="nav-cta" href="#contact">Let's connect ↗</a></div></div></nav>
+<main id="top">
+<header class="hero"><div class="wrap hero-grid"><div><div class="availability"><i class="pulse"></i> Open to relevant analytics opportunities</div><h1>I turn complex data into <span>clear decisions.</span></h1><p class="intro"><strong>Data Analyst</strong> with 4+ years of professional experience across business development and US Healthcare RCM analytics. I use SQL, Power BI, Excel and data storytelling to make reporting more reliable and business insights more actionable.</p><div class="actions"><a class="btn btn-main" href="#projects">Explore projects ↘</a><a class="btn btn-ghost" href="mailto:kushkashyap87@gmail.com">Contact me ↗</a></div><div class="meta"><span>SQL & MS SQL Server</span><span>Power BI & DAX</span><span>Excel & Python</span></div></div>
+<div class="dash"><div class="dash-top"><span class="dash-title">ANALYTICS / WORKFLOW SNAPSHOT</span><span class="dash-pill">DATA → INSIGHT</span></div><div class="dash-kpis"><div class="kpi"><small>QUERY & PREPARE</small><b>SQL</b><em>Extract · Clean · Validate</em></div><div class="kpi"><small>MODEL & VISUALIZE</small><b>BI</b><em>DAX · Measures · Dashboards</em></div></div><small class="mono" style="color:var(--muted)">ILLUSTRATIVE WORKFLOW VISUAL</small><div class="bars" aria-label="Decorative workflow visualization"><i style="height:30%"></i><i style="height:46%"></i><i style="height:39%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:78%"></i><i style="height:68%"></i><i style="height:92%"></i></div><div class="dash-caption"><span>RAW DATA</span><span>VALIDATION</span><span>INSIGHTS</span></div><p><b>My approach:</b> start with the business question, validate the numbers, then communicate what matters.</p></div></div></header>
+<section class="section" style="padding-top:0;border-top:0"><div class="wrap metrics"><div class="metric"><b>50K+</b><span>Healthcare claims analysed*</span></div><div class="metric"><b>25%</b><span>Billing accuracy improvement*</span></div><div class="metric"><b>30%</b><span>Less manual reporting effort*</span></div><div class="metric"><b>4+ hrs</b><span>Weekly reporting time saved*</span></div></div><div class="wrap"><p class="note">*Professional outcomes from Pacifence Solutions, as stated in my resume.</p></div></section>
+<section class="section" id="about"><div class="wrap about"><div><div class="eyebrow">01 / About</div><h2 class="about-title">Business context first. Data second. Decisions always.</h2></div><div><p class="about-copy">My background combines <strong>US Healthcare RCM analytics</strong>, business analysis and stakeholder reporting. I have worked on claims and operational reporting, dashboard development, KPI definitions and recurring report automation. Outside professional work, I build independent analytics projects to keep strengthening my SQL, Power BI and Python skills.</p><div class="principles"><div class="principle"><b>Data quality matters</b><span>Validate before visualizing.</span></div><div class="principle"><b>Clarity over complexity</b><span>Make metrics understandable.</span></div><div class="principle"><b>Business relevance</b><span>Connect analysis to decisions.</span></div><div class="principle"><b>Continuous learning</b><span>Build, test and improve.</span></div></div></div></div></section>
+<section class="section" id="experience"><div class="wrap"><div class="head"><div><div class="eyebrow">02 / Experience</div><h2>Professional experience</h2></div><p class="lead">The roles and responsibilities behind my reporting, analysis and stakeholder experience.</p></div><div class="timeline">
+<article class="role"><div><div class="role-date">JUL 2022 — DEC 2024</div><div class="role-company">Pacifence Solutions Pvt Ltd<br>US Healthcare RCM</div></div><div><h3>Business Analyst — Data & Reporting</h3><ul><li>Analysed 50K+ healthcare claims using SQL to investigate denial trends and revenue leakage, contributing to a 25% improvement in billing accuracy.</li><li>Built five-page Power BI dashboards with 20+ DAX measures for claims performance, AR aging, denial trends and operational KPIs.</li><li>Translated business requirements into KPI frameworks, data models and dashboard specifications through stakeholder collaboration.</li><li>Automated recurring reporting using SQL, Power Query and Excel, reducing manual reporting effort by 30% and saving 4+ hours weekly.</li></ul></div></article>
+<article class="role"><div><div class="role-date">JAN 2021 — JUN 2022</div><div class="role-company">Branding Rise<br>Ghaziabad, India</div></div><div><h3>Business Development Executive</h3><ul><li>Analysed sales pipeline and lead conversion data in Excel to identify performance gaps and opportunities.</li><li>Prepared weekly MIS reports and performance trackers to support sales team decisions.</li></ul></div></article>
+</div></div></section>
+<section class="section" id="projects"><div class="wrap"><div class="head"><div><div class="eyebrow">03 / Selected work</div><h2>Projects that show how I think.</h2></div><p class="lead">Independent portfolio projects, separate from professional employment. Each explores a business problem through data.</p></div><div class="projects">
+<div class="feature"><div><b>Featured project · ProfitTrace</b><br><span>E-commerce profitability, returns and product performance analysis.</span></div><a class="btn btn-ghost" href="https://github.com/Kushankkashyap/ProfitTrace" target="_blank" rel="noopener">Explore on GitHub ↗</a></div>
+<article class="project"><small>01 / E-COMMERCE ANALYTICS</small><h3>ProfitTrace — Profitability Intelligence</h3><div class="stack">SQL SERVER · POWER BI · DAX · EXCEL</div><p>End-to-end case study using source CSVs, SQL staging, data-quality checks, dimensional modelling and a four-page dashboard to explore net revenue, gross profit, product performance and returns.</p><a href="https://github.com/Kushankkashyap/ProfitTrace" target="_blank" rel="noopener">View project repository ↗</a></article>
+<article class="project"><small>02 / HEALTHCARE ANALYTICS</small><h3>Healthcare Claims Analytics</h3><div class="stack">POWER BI · DAX · SQL</div><p>Five-page synthetic RCM dashboard covering claim status, denial management, AR aging, claim trends and team performance.</p><a href="https://github.com/Kushankkashyap/RCM-PowerBI-Dashboard" target="_blank" rel="noopener">View project repository ↗</a></article>
+<article class="project"><small>03 / PEOPLE ANALYTICS</small><h3>HR People Analytics</h3><div class="stack">SQL SERVER · POWER BI · DAX</div><p>Analytics case study using a 2,000-employee synthetic dataset to explore attrition, compensation, performance and engagement.</p><a href="https://github.com/Kushankkashyap/HR-People-Analytics-Dashboard" target="_blank" rel="noopener">View project repository ↗</a></article>
+</div></div></section>
+<section class="section" id="skills"><div class="wrap"><div class="head"><div><div class="eyebrow">04 / Toolkit</div><h2>Tools I use to solve problems.</h2></div><p class="lead">Core professional tools are separated from developing skills to keep experience levels transparent.</p></div><div class="skills">
+<div class="skill"><h3>SQL & Data</h3><div class="chips"><span class="chip core">SQL</span><span class="chip core">MS SQL Server</span><span class="chip">Joins</span><span class="chip">CTEs</span><span class="chip">Window Functions</span><span class="chip">Aggregations</span><span class="chip">Data Validation</span></div><p>Querying, transformation, analytical views and data checks.</p></div>
+<div class="skill"><h3>Business Intelligence</h3><div class="chips"><span class="chip core">Power BI</span><span class="chip core">DAX</span><span class="chip">Data Modelling</span><span class="chip">Star Schema</span><span class="chip">Power Query</span><span class="chip">Dashboards</span></div><p>Measures, KPI reporting, dimensional modelling and visualization.</p></div>
+<div class="skill"><h3>Excel & Reporting</h3><div class="chips"><span class="chip core">Advanced Excel</span><span class="chip">Pivot Tables</span><span class="chip">VLOOKUP</span><span class="chip">Charts</span><span class="chip">MIS Reporting</span><span class="chip">Report Automation</span></div><p>Structured reporting, data preparation and recurring trackers.</p></div>
+<div class="skill"><h3>Python for Analytics</h3><div class="chips"><span class="chip core">Python</span><span class="chip core">Pandas</span><span class="chip core">NumPy</span><span class="chip">DataFrames</span><span class="chip">Data Cleaning</span><span class="chip">Exploratory Analysis</span></div><p>Foundational and developing skills practised through learning and independent projects.</p></div>
+<div class="skill"><h3>Business Analysis</h3><div class="chips"><span class="chip">Requirement Gathering</span><span class="chip">KPI Development</span><span class="chip">Stakeholder Reporting</span><span class="chip">Trend Analysis</span><span class="chip">Root Cause Analysis</span></div><p>Translating business needs into measurable reporting requirements.</p></div>
+<div class="skill"><h3>AI-assisted Productivity</h3><div class="chips"><span class="chip">AI-assisted Research</span><span class="chip">Code Assistance</span><span class="chip">Documentation Support</span><span class="chip">Workflow Support</span></div><p>AI as a support for exploration, learning and productivity, with outputs reviewed and validated.</p></div>
+</div><p class="skill-note">Python, Pandas and NumPy are developing skills, not advanced professional expertise. AI-assisted tools support analysis workflows; results still require human review and data validation.</p></div></section>
+<section class="section"><div class="wrap"><div class="head"><div><div class="eyebrow">05 / Method</div><h2>From business question to trusted answer.</h2></div><p class="lead">A practical workflow connecting the question, the data and the decision.</p></div><div class="steps"><article class="step"><small>STEP 01</small><h3>Understand</h3><p>Clarify objectives, stakeholders, definitions and success metrics.</p></article><article class="step"><small>STEP 02</small><h3>Prepare</h3><p>Extract, clean, transform and validate data with SQL, Excel and Power Query.</p></article><article class="step"><small>STEP 03</small><h3>Analyse</h3><p>Investigate patterns, compare performance and identify meaningful drivers.</p></article><article class="step"><small>STEP 04</small><h3>Communicate</h3><p>Present clear dashboards, explain limitations and recommend next steps.</p></article></div></div></section>
+<section class="section"><div class="wrap"><div class="head"><div><div class="eyebrow">06 / Education</div><h2>Education & certifications</h2></div></div><div class="education"><div><h3>B.Com (Finance)</h3><p>University of Delhi · 2015–2019</p></div><div><h3>Professional learning</h3><p>Microsoft Business Analyst Specialization · Coursera (2024)<br>SaaS Metrics Fundamentals for Managers, Founders & Investors (2026)</p></div></div></div></section>
+<section class="contact" id="contact"><div class="wrap"><div class="contact-box"><div class="eyebrow">07 / Get in touch</div><h2>Have a data problem worth solving?</h2><p>Open to opportunities across Data Analytics, Business Intelligence and Business Analysis. Let’s connect and talk about the work.</p><div class="contact-links"><a href="mailto:kushkashyap87@gmail.com">Email me ↗</a><a href="https://linkedin.com/in/kushankkashyap" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/Kushankkashyap" target="_blank" rel="noopener">GitHub ↗</a></div></div></div></section>
+</main><footer><div class="wrap"><span>© 2026 Kushank Kashyap</span><span>Built with curiosity · Data with purpose</span></div></footer>
 <script>
-  const progress = document.getElementById('scrollProgress');
-  const updateProgress = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
-  };
-  window.addEventListener('scroll', updateProgress, {passive:true});
-  updateProgress();
-
-  const menuToggle = document.getElementById('menuToggle');
-  const navLinks = document.querySelector('nav .links');
-  menuToggle.addEventListener('click', () => {
-    const open = navLinks.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(open));
-    menuToggle.textContent = open ? '×' : '☰';
-  });
-  navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', 'false');
-    menuToggle.textContent = '☰';
-  }));
-
-  const revealTargets = document.querySelectorAll('section, .impact .stat, .proj, .approach-grid article');
-  revealTargets.forEach(el => el.classList.add('reveal'));
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, {threshold:0.12});
-    revealTargets.forEach(el => observer.observe(el));
-  } else {
-    revealTargets.forEach(el => el.classList.add('visible'));
-  }
-</script>
-
-</body>
-</html>
+const bar=document.getElementById('progressBar');function update(){const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?scrollY/max*100:0)+'%'}addEventListener('scroll',update,{passive:true});update();
+const menu=document.getElementById('menu'),links=document.getElementById('navlinks');menu.addEventListener('click',()=>{const open=links.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'×':'☰'});links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='☰'}));
+const els=document.querySelectorAll('.section,.metric,.project,.role,.step');els.forEach(e=>e.classList.add('reveal'));if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.1});els.forEach(e=>io.observe(e))}else{els.forEach(e=>e.classList.add('visible'))}
+</script></body></html>
