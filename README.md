@@ -1,18 +1,12 @@
 # Kushank Kashyap | Data Analyst Portfolio
 
-Responsive single-page portfolio for Data Analytics, Business Intelligence and Business Analysis roles.
-
 **Live site:** https://kushankkashyap.github.io/  
 **GitHub:** https://github.com/Kushankkashyap  
 **LinkedIn:** https://www.linkedin.com/in/kushankkashyap/
 
-## Includes
-- Professional summary and experience
-- ProfitTrace, HR People Analytics and Healthcare Claims projects
-- SQL Server, Power BI, DAX, Excel and developing Python skills
-- Contact details and downloadable resume
+A single-page portfolio showcasing professional experience in US Healthcare RCM, reporting and business analysis.  
+It features the ProfitTrace, HR People Analytics and Healthcare Claims projects.  
+The site also presents skills, education, certifications and contact links.  
+Project datasets shown on the site are synthetic.
 
-## Built with
-HTML, CSS and JavaScript. Hosted on GitHub Pages. No build step required.
-
-Open `index.html` in a browser for a local preview.
+**Tech:** HTML, CSS, JavaScript and GitHub Pages.
