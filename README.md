@@ -1,12 +1,19 @@
-# Kushank Kashyap | Data Analyst Portfolio
+# Kushank Kashyap | Business Analyst & Data Analytics Portfolio
 
-**Live site:** https://kushankkashyap.github.io/  
+**Live portfolio:** https://kushankkashyap.github.io/  
 **GitHub:** https://github.com/Kushankkashyap  
 **LinkedIn:** https://www.linkedin.com/in/kushankkashyap/
 
-A single-page portfolio showcasing professional experience in US Healthcare RCM, reporting and business analysis.  
-It features the ProfitTrace, HR People Analytics and Healthcare Claims projects.  
-The site also presents skills, education, certifications and contact links.  
-Project datasets shown on the site are synthetic.
+A professional portfolio highlighting business analysis, reporting and US Healthcare Revenue Cycle Management (RCM) experience, alongside independent analytics projects.
 
-**Tech:** HTML, CSS, JavaScript and GitHub Pages.
+## Featured projects
+
+| Project | Focus | Repository |
+|---|---|---|
+| US Healthcare RCM Analytics | Claims, denials, AR aging and operational performance | [RCM Power BI Dashboard](https://github.com/Kushankkashyap/RCM-PowerBI-Dashboard) |
+| ProfitTrace | E-commerce profitability, discounts and returns | [ProfitTrace](https://github.com/Kushankkashyap/ProfitTrace) |
+| HR People Analytics | Workforce, attrition, compensation and engagement | [HR People Analytics](https://github.com/Kushankkashyap/HR-People-Analytics-Dashboard) |
+
+The portfolio separates professional experience from independent portfolio case studies. Project datasets are synthetic and are identified as such in their repositories.
+
+**Technology:** HTML, CSS, JavaScript and GitHub Pages.
