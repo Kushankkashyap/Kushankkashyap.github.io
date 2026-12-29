@@ -1,19 +1,30 @@
-# Kushank Kashyap | Business Analyst & Data Analytics Portfolio
+# Kushank Kashyap | Business & Data Analyst Portfolio
 
 **Live portfolio:** https://kushankkashyap.github.io/  
-**GitHub:** https://github.com/Kushankkashyap  
+**GitHub profile:** https://github.com/Kushankkashyap  
 **LinkedIn:** https://www.linkedin.com/in/kushankkashyap/
 
-A professional portfolio highlighting business analysis, reporting and US Healthcare Revenue Cycle Management (RCM) experience, alongside independent analytics projects.
+A recruiter-facing portfolio highlighting US Healthcare Revenue Cycle Management (RCM), business analysis, BI/reporting experience, and independent analytics case studies.
 
-## Featured projects
+## Featured case studies
 
 | Project | Focus | Repository |
 |---|---|---|
-| US Healthcare RCM Analytics | Claims, denials, AR aging and operational performance | [RCM Power BI Dashboard](https://github.com/Kushankkashyap/RCM-PowerBI-Dashboard) |
-| ProfitTrace | E-commerce profitability, discounts and returns | [ProfitTrace](https://github.com/Kushankkashyap/ProfitTrace) |
-| HR People Analytics | Workforce, attrition, compensation and engagement | [HR People Analytics](https://github.com/Kushankkashyap/HR-People-Analytics-Dashboard) |
+| **US Healthcare RCM Analytics** | 33 synthetic business tables, claims lifecycle, denials, collections, AR aging, Python validation, SQL Server, Snowflake and Power BI | [US Healthcare RCM Analytics](https://github.com/Kushankkashyap/US-Healthcare-RCM-Analytics) |
+| **ProfitTrace** | E-commerce profitability, discount impact, returns and financial leakage | [ProfitTrace](https://github.com/Kushankkashyap/ProfitTrace) |
+| **SaaS Revenue & Funnel Analytics** | MRR, ARR, ARPC, churn and signup-to-paid conversion | [SaaS Analytics](https://github.com/Kushankkashyap/saas-analytics-project) |
+| **HR People Analytics** | Workforce, attrition, compensation, performance and engagement | [HR People Analytics](https://github.com/Kushankkashyap/HR-People-Analytics-Dashboard) |
 
-The portfolio separates professional experience from independent portfolio case studies. Project datasets are synthetic and are identified as such in their repositories.
+The portfolio explicitly separates professional employment experience from independent portfolio case studies. Project datasets and metrics are identified as synthetic where applicable; synthetic project metrics are not represented as industry benchmarks.
 
-**Technology:** HTML, CSS, JavaScript and GitHub Pages.
+## Technology
+
+HTML, CSS, JavaScript and GitHub Pages.
+
+## Repository contents
+
+- `index.html` — responsive portfolio website.
+- `Kushank_Kashyap_Resume.pdf` — downloadable resume linked from the site.
+- `README.md` — project overview and featured case-study links.
+
+The site uses public project screenshots from the linked repositories. Source datasets and Power BI working files are maintained in their respective project repositories or local working folders, not duplicated here.
