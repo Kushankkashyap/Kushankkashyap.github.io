@@ -17,6 +17,16 @@ A recruiter-facing portfolio highlighting US Healthcare Revenue Cycle Management
 
 The portfolio explicitly separates professional employment experience from independent portfolio case studies. Project datasets and metrics are identified as synthetic where applicable; synthetic project metrics are not represented as industry benchmarks.
 
+### Latest US Healthcare RCM dashboard release (30 December 2026)
+
+The four-page Power BI report now includes **18 DAX measures**, **$7.11M total write-offs**, and **76.0% of the latest positive AR snapshot aged 120+ days**. These figures are generated from the synthetic project dataset and are not industry benchmarks.
+
+- [Executive Overview](https://github.com/Kushankkashyap/US-Healthcare-RCM-Analytics/blob/main/powerbi/screenshots/final_2026-12-30/01_executive_overview.jpg)
+- [Denial Management](https://github.com/Kushankkashyap/US-Healthcare-RCM-Analytics/blob/main/powerbi/screenshots/final_2026-12-30/02_denial_management.jpg)
+- [Collections & Payments](https://github.com/Kushankkashyap/US-Healthcare-RCM-Analytics/blob/main/powerbi/screenshots/final_2026-12-30/03_collections_payments.jpg)
+- [AR Aging Analysis](https://github.com/Kushankkashyap/US-Healthcare-RCM-Analytics/blob/main/powerbi/screenshots/final_2026-12-30/04_ar_aging.jpg)
+
+
 ## Technology
 
 HTML, CSS, JavaScript and GitHub Pages.
