@@ -26,7 +26,6 @@ The four-page Power BI report now includes **18 DAX measures**, **$7.11M total w
 - [Collections & Payments](https://github.com/Kushankkashyap/US-Healthcare-RCM-Analytics/blob/main/powerbi/screenshots/final_2026-12-30/03_collections_payments.jpg)
 - [AR Aging Analysis](https://github.com/Kushankkashyap/US-Healthcare-RCM-Analytics/blob/main/powerbi/screenshots/final_2026-12-30/04_ar_aging.jpg)
 
-
 ## Technology
 
 HTML, CSS, JavaScript and GitHub Pages.
